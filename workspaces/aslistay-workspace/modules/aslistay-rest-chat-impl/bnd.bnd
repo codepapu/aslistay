@@ -1,0 +1,3 @@
+Bundle-Name: AsliStay REST chat Implementation
+Bundle-SymbolicName: com.aslistay.chat.rest.impl
+Bundle-Version: 1.0.0

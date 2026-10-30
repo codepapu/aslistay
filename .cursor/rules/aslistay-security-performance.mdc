@@ -1,0 +1,38 @@
+---
+description: AsliStay security extras + UX performance — fail closed, caches, pagination
+alwaysApply: true
+---
+
+# AsliStay security & performance
+
+AuthZ twin / public allowlist: `aslistay-security-authz.mdc`. Wire tokens:
+`aslistay-wire-constants.mdc`.
+
+## Public & tenant surfaces
+
+- AuthVerifier-free / guest paths = explicit **aslistay-public** allowlist only.
+- CORS: echo trusted Origin carefully; never widen auth cookies without need.
+- Unverified / draft / in-review listings must never appear on guest search.
+
+## Performance (UX-first)
+
+- Share short-TTL / in-flight caches for hot identity (`/me`, KYC status) so
+  gates do not triple-fetch on login.
+- Avoid sequential waterfalls when parallel is safe; keep loading masks short.
+- No unbounded lists without pagination; no giant sync work on navigation.
+- Images: reuse DL pipeline; no huge uncompressed assets in `src/`.
+- Map discover: page + bbox filters; do not ship entire city catalogs to the client.
+
+## Observability
+
+- Fail loudly with actionable API errors; do not swallow AuthZ as empty 200s.
+- Gradle/deploy success alone is not acceptance — verify gate + API 403 for
+  owner/seeker/trust-ops boundaries.
+
+```text
+✅ assert helpers on product routes (owning service)
+✅ Strip secrets on every list/detail response path
+✅ Fail-closed until listing LIVE + KYC known
+❌ Return raw Object maps that still contain secrets
+❌ Fail-open to LIVE when status unknown
+```

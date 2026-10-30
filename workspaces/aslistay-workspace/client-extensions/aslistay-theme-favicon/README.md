@@ -1,0 +1,1 @@
+# Placeholder — aslistay-theme-favicon

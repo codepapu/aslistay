@@ -1,0 +1,44 @@
+---
+description: Verify-then-publish — LIVE only after trust gates; Kaleo + trust module; no fake badges
+alwaysApply: true
+---
+
+# AsliStay trust & publish (product heart)
+
+**Promise:** A listing is never public until identity + listing-authority checks
+pass, and it stays public only while freshness confirmation is alive.
+Maps and cities amplify this — they do not replace it.
+
+Source: `docs/planning/05-TRUST-VERIFICATION.md`. AuthZ twins:
+`aslistay-security-authz.mdc`. Ownership: **aslistay-rest-trust** + Kaleo.
+
+## Lifecycle (wire via StatusWire — do not invent synonyms)
+
+```text
+DRAFT → UNDER_REVIEW → LIVE ⇄ PAUSED → RENTED
+                 ↘ REJECTED
+LIVE → EXPIRED → reconfirm → LIVE or UNPUBLISHED
+Any → TAKEDOWN / TAKEN_DOWN (report / fraud)
+```
+
+## Hard rules
+
+```text
+✅ Guest / map / public search APIs filter status=LIVE only (server-side)
+✅ Approve / reject / takedown only on aslistay-rest-trust (+ Kaleo bridge)
+✅ Owner dashboards may see non-LIVE; public never does
+✅ Badges earned only: ID verified, Owner proof, Recently confirmed, Society document
+✅ Freshness: prompt ~7d; auto-unpublish ~14d without confirm (city-configurable)
+✅ Every trust action → audit (who, why, before/after)
+❌ Publish-then-report (classifieds default) — AsliStay is verify-then-publish
+❌ Client-set LIVE / paid “blue tick” that skips verification
+❌ Custom WF engine instead of Kaleo for listing review
+❌ Claiming title / RERA / dispute-free possession in product copy
+```
+
+## Lister gates before LIVE (MVP)
+
+Phone OTP · Govt ID + liveness · Ownership/authority proof · ≥5 real photos ·
+Map pin inside city bbox · Human trust-ops review (launch).
+
+Fail closed when any gate or status is unknown.

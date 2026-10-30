@@ -1,0 +1,3 @@
+Bundle-Name: AsliStay REST identity Implementation
+Bundle-SymbolicName: com.aslistay.identity.rest.impl
+Bundle-Version: 1.0.0

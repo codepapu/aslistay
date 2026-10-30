@@ -1,0 +1,7 @@
+Bundle-Name: AsliStay REST Common
+Bundle-SymbolicName: com.aslistay.rest.common
+Bundle-Version: 1.0.0
+Export-Package:\
+	com.aslistay.rest.common.constants,\
+	com.aslistay.rest.common.problem,\
+	com.aslistay.rest.common.security

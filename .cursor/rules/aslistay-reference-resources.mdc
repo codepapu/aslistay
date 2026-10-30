@@ -1,0 +1,32 @@
+---
+description: Pattern refs under resource/; OSM UX steal; never ship Peopleboards product
+alwaysApply: true
+---
+
+# AsliStay reference resources
+
+| Path / source | Role | AI may |
+|---------------|------|--------|
+| `resource/peopleboards/` | Vulcan / AuthZ / batches / SPA folder **pattern** | Read; do not ship product |
+| `resource/liferay-cx-lab/` | CX samples | Read; copy patterns into workspace |
+| `liferay-dxp/` | Runtime (symlink) | Deploy target |
+| `workspaces/aslistay-workspace/` | **Product build** | Write here |
+| Dwellio / Lemming (external) | Map↔list UX ideas only | Patterns → wire to Vulcan |
+| OSM / MapLibre / OSRM / Nominatim | Maps stack | Integrate; keep tile URL swappable |
+
+## Peopleboards → AsliStay (do not confuse)
+
+| Peopleboards | AsliStay |
+|--------------|----------|
+| One `/o/peopleboards-rest` | Many `/o/aslistay-<service>/v1.0` |
+| `Peopleboards-HRMS` etc. | **`AsliStay-RENTALS` only** |
+| HRMS / Boards / Mail / Peabo | Out of scope — new listings/trust/geo/chat |
+
+```text
+✅ Copy workspace shape, Vulcan envelope, AuthZ discipline, SPA segregation
+✅ Steal map UX from Dwellio/Lemming — call AsliStay REST only
+❌ Copy Peopleboards Objects / roles / demo users / branding / Peabo
+❌ Scrape competitor classifieds into LIVE inventory
+❌ Browse multi-GB trees every task
+❌ Put product code in IOCL iocl-*-workspace
+```

@@ -1,0 +1,37 @@
+---
+description: Maps locked to OSM stack — MapLibre/tiles; geo owns commute; no Google Maps bill
+globs: workspaces/aslistay-workspace/client-extensions/aslistay-portal-app/**/*,workspaces/aslistay-workspace/modules/aslistay-rest-geo-*/**/*,workspaces/aslistay-workspace/modules/aslistay-rest-listings-*/**/*,workspaces/aslistay-workspace/modules/aslistay-rest-public-*/**/*
+alwaysApply: false
+---
+
+# AsliStay maps — OpenStreetMap
+
+Locked: **OSM** tiles + MapLibre (web) / `flutter_map` later. Geocode/routing:
+Nominatim/Photon + OSRM (self-host / Docker). Tile URL must stay swappable.
+
+## Ownership
+
+| Concern | Owns |
+|---------|------|
+| Cities, localities, bbox, commute ETA | **aslistay-rest-geo** |
+| Listing pin + LIVE search filters | **listings** (auth) / **public** (guest) |
+| Map↔list UI composition | `features/listings/` (+ geo helpers) |
+
+## Do
+
+```text
+✅ Discover = map + list one composition; sync selection/hover
+✅ Server bbox / city filters — do not ship entire city catalogs to the client
+✅ Pin must sit inside city bbox before LIVE (trust gate)
+✅ Steal map UX patterns from Dwellio/Lemming — wire to AsliStay Vulcan only
+✅ City feature flags in config/OCD — do not fork code per city
+```
+
+## Do not
+
+```text
+❌ Google Maps / billed proprietary maps as the product default
+❌ Geocoding or LIVE filter only in the SPA
+❌ Scrape MagicBricks / Housing / NoBroker into inventory
+❌ Call Lemming/Dwellio backends from AsliStay clients
+```

@@ -1,0 +1,10 @@
+dependencies {
+	compileOnly project(":modules:aslistay-rest-common")
+	compileOnly project(":modules:aslistay-rest-listings-api")
+
+	compileOnly group: "com.liferay", name: "jakarta.ws.rs", version: "3.1.0.LIFERAY-PATCHED-1"
+	compileOnly group: "com.liferay.portal", name: "release.dxp.api"
+	compileOnly group: "jakarta.annotation", name: "jakarta.annotation-api", version: "2.1.1"
+	compileOnly group: "org.osgi", name: "org.osgi.service.component.annotations", version: "1.4.0"
+	compileOnly group: "org.osgi", name: "osgi.core", version: "6.0.0"
+}

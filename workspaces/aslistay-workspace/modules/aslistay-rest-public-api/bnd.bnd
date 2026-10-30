@@ -1,0 +1,5 @@
+Bundle-Name: AsliStay REST public API
+Bundle-SymbolicName: com.aslistay.publicapi.rest.api
+Bundle-Version: 1.0.0
+Export-Package:\
+	com.aslistay.publicapi.rest.resource.v1_0

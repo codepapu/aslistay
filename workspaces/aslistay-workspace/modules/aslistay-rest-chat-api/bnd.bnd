@@ -1,0 +1,5 @@
+Bundle-Name: AsliStay REST chat API
+Bundle-SymbolicName: com.aslistay.chat.rest.api
+Bundle-Version: 1.0.0
+Export-Package:\
+	com.aslistay.chat.rest.resource.v1_0

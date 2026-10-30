@@ -1,0 +1,3 @@
+Bundle-Name: AsliStay REST geo Implementation
+Bundle-SymbolicName: com.aslistay.geo.rest.impl
+Bundle-Version: 1.0.0

@@ -1,0 +1,3 @@
+Bundle-Name: AsliStay REST public Implementation
+Bundle-SymbolicName: com.aslistay.publicapi.rest.impl
+Bundle-Version: 1.0.0

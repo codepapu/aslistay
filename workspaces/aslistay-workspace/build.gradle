@@ -1,0 +1,12 @@
+buildscript {
+	repositories {
+		maven {
+			url "https://repository.liferay.com/nexus/content/groups/public"
+		}
+
+		mavenCentral()
+	}
+}
+
+// AsliStay product modules and client-extensions only.
+// Do not add IOCL or Peopleboards product domains here.

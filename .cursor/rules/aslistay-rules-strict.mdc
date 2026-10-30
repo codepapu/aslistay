@@ -1,0 +1,37 @@
+---
+description: AsliStay agent rules are hard constraints — multi-REST, trust, OSM, no /o/c/*
+alwaysApply: true
+---
+
+# AsliStay agent rules — follow strictly
+
+Every file in `.cursor/rules/*.mdc` is a **hard constraint**, not a hint —
+except when `aslistay-dev-speed.mdc` is **alwaysApply: true**, which may
+relax **process** items listed there (docs/Postman same-task, mid-task
+Semgrep). **Security / AuthZ / wire / Vulcan / rest-modules / trust-publish /
+maps-OSM / no /o/c/*** never relax.
+
+```text
+✅ Read matching aslistay-*.mdc before the first edit
+✅ Stricter rule wins on conflict (unless DEV SPEED explicitly relaxes process)
+✅ Stop and ask rather than violate AuthZ, multi-REST, verify-then-publish, or secrets
+❌ Skip security / Vulcan / rest-modules / trust-publish for speed
+❌ Invent a single mega aslistay-rest-* or /o/aslistay-rest mega base
+❌ Browser → Liferay /o/c/* for product data
+❌ Publish-then-report; Google Maps as product default; Nest/Spring product API
+❌ Copy Peopleboards HRMS/Boards/Mail/Peabo into AsliStay
+❌ Put AsliStay product code in IOCL iocl-*-workspace
+```
+
+Always-on: this file, engineering-standard, rest-modules, security-authz,
+security-performance, no-hardcoded-authz, wire-constants, trust-publish,
+liferay-reuse, code-style, java21, semgrep, reference-resources,
+liferay-dxp-reference, **dev-speed** (when On).
+
+When those paths are in the change: vulcan-rest, postman-api,
+frontend-architecture, ui-ux, maps-osm.
+
+Product / planning docs win on *what* to ship. These rules win on *how*.
+
+When you **add or rename** a `.cursor/rules/*.mdc` file, wire root `AGENTS.md`
+in the same change.

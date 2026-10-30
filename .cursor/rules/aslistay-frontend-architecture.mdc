@@ -1,0 +1,71 @@
+---
+description: aslistay-portal-app folder map + multi-base API + discover/relocate
+globs: workspaces/aslistay-workspace/client-extensions/aslistay-portal-app/**
+alwaysApply: false
+---
+
+# AsliStay portal app architecture
+
+When implementing or moving code in `aslistay-portal-app`, follow the segregated
+layout. Full map when present: `ARCHITECTURE.md` beside the app.
+
+## Layering
+
+```text
+pages/        → thin route entry only
+features/     → listings, trust, geo, chat, identity, relocate, …
+components/   → cross-cutting UI by job
+config/       → api service map, roles, nav, city flags
+lib/          → HTTP helper, map utils
+routes/       → React Router table
+layouts/      → public | auth | private chrome
+```
+
+**Hard rule:** browser → `/o/aslistay-<service>/v1.0/...` and documented
+**aslistay-public** guest paths only. Never `/o/c/*`. Never Spring sidecar.
+Each `features/<service>/api/` calls **that** service base only.
+Maps: `aslistay-maps-osm.mdc`. Trust UI: never invent LIVE/badges.
+
+## Feature inventory
+
+| Folder | Job |
+|--------|-----|
+| `features/listings/` | Discover map+list, detail, owner drafts |
+| `features/trust/` | Trust-ops queue |
+| `features/geo/` | City / locality / commute helpers |
+| `features/relocate/` | Outstation wizard (wedge) |
+| `features/chat/` | Inbox (mask phone until consent) |
+| `features/identity/` | Account / KYC |
+| `features/*/api/` | HTTP for **that** service only |
+| `config/api.ts` | Map service → `/o/aslistay-<service>/v1.0` |
+| `components/<job>/` | Shared layout / ui / auth / map shell |
+
+## Where to put a new file
+
+| Kind | Put it in |
+|------|-----------|
+| Route shell | `pages/...` |
+| Domain types | `features/<service>/domain/` |
+| Feature API | `features/<service>/api/` |
+| Feature UI | `features/<service>/components/<concern>/` |
+| Shared UI | `components/<job>/` (not `components/*.tsx` root) |
+| shadcn primitives | `components/ui/` (keep flat) |
+
+## HTTP & state
+
+| Topic | Do |
+|-------|----|
+| Product HTTP | config service map → feature `api/` |
+| Envelope | typed-root / Page; Problem errors |
+| Client state | Zustand for live UI only; durable truth = server |
+| Persistence | Do not stash product LIVE inventory in localStorage as truth |
+| Mobile later | Flutter consumes the **same** multi-base map |
+
+```text
+✅ pages/ thin; correct feature concern folder
+✅ No /o/c/*; no cross-service api mixing
+✅ Loading / empty / error / forbidden
+✅ Discover uses public LIVE for guests; auth listings for owners
+❌ Mega api.ts without service map
+❌ Dump into components/*.tsx or feature components flat root
+```

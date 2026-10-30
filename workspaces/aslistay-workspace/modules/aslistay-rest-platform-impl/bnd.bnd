@@ -1,0 +1,3 @@
+Bundle-Name: AsliStay REST platform Implementation
+Bundle-SymbolicName: com.aslistay.platform.rest.impl
+Bundle-Version: 1.0.0

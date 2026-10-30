@@ -1,0 +1,3 @@
+Bundle-Name: AsliStay REST listings Implementation
+Bundle-SymbolicName: com.aslistay.listings.rest.impl
+Bundle-Version: 1.0.0

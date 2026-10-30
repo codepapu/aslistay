@@ -1,0 +1,48 @@
+---
+description: AsliStay UI/UX — brand, discover map+list, trust badges, relocate wedge
+globs: workspaces/aslistay-workspace/client-extensions/aslistay-portal-app/**/*.{tsx,ts,css}
+alwaysApply: false
+---
+
+# AsliStay UI / UX
+
+Build for **AsliStay** — *Real homes. Verified owners.* — not Peopleboards HRMS
+chrome, not a generic PropTech dashboard kit.
+
+## Brand & first viewport (public / marketing)
+
+- Brand name **AsliStay** is a hero-level signal — not only nav text.
+- Tagline support: *Real homes. Verified owners.* One headline, one CTA group.
+- Do not look like MagicBricks / Housing agent feed; trust and locality first.
+
+## Product surfaces
+
+| Surface | Job |
+|---------|-----|
+| Discover | OSM map + list, city-scoped, LIVE only |
+| Listing detail | Trust panel + earned badges only |
+| Owner create | Proof upload → UNDER_REVIEW (never instant LIVE) |
+| Trust-ops queue | Review / approve / reject with reasons |
+| Relocate wizard | Outstation wedge: city → locality → commute |
+| Chat | In-app first; mask phone until mutual consent |
+
+## Align with the living UI
+
+- Place UI in `features/listings|trust|geo|chat|identity/` — see frontend-architecture.
+- Reuse `components/ui/*` and shell primitives once they exist.
+- One primary action per view; readable empty / error / forbidden states.
+- Lists: stable pagination footer.
+- Trust badges only when API says earned — never decorative “verified” chrome.
+- Prefer clarity over decoration; no broker-marketplace visual language.
+
+## New pages / routes
+
+1. Page exists in `docs/product/` or `docs/planning/` (or update same change).
+2. Route + access gate + nav only if discoverable.
+3. Loading / empty / error / forbidden wired.
+4. Liferay SPA path → site page catalog knows the friendly URL.
+
+## Chrome & a11y
+
+- Header lean; never break Liferay Product Menu / Control Menu with global CSS.
+- Keyboard focus, labels, contrast; mobile + desktop (map discover especially).

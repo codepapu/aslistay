@@ -1,0 +1,5 @@
+Bundle-Name: AsliStay REST listings API
+Bundle-SymbolicName: com.aslistay.listings.rest.api
+Bundle-Version: 1.0.0
+Export-Package:\
+	com.aslistay.listings.rest.resource.v1_0
