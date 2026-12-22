@@ -1,5 +1,0 @@
-Bundle-Name: AsliStay Site Setup API
-Bundle-SymbolicName: com.aslistay.site.setup.api
-Bundle-Version: 1.0.0
-Export-Package:\
-	com.aslistay.site.setup.constants
